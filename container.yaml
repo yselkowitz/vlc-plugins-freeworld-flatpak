@@ -1,0 +1,37 @@
+flatpak:
+    id: org.videolan.vlc.Plugin.rpmfusion
+    build-extension: true
+    runtime: org.fedoraproject.KDE6Platform
+    runtime-version: f45
+    sdk: org.fedoraproject.KDE6Sdk
+    name: vlc-plugins-freeworld
+    component: vlc-plugins-freeworld-flatpak
+    branch: f45
+    tags: [proprietary]
+    packages:
+    # for cleanup-commands (part of runtime)
+    - coreutils-single
+    extra-data:
+        - filename: vlc-plugins-freeworld-3.0.24-1.fc45.aarch64.rpm
+          url: https://download1.rpmfusion.org/free/fedora/releases/45/Everything/aarch64/os/Packages/v/vlc-plugins-freeworld-3.0.24-1.fc45.aarch64.rpm
+          sha256: 556fec63192e56fad285e096c400883d085e8bf5af68779debb25b918486e9d4
+          size: 125580
+          only-arches:
+              - aarch64
+        - filename: vlc-plugins-freeworld-3.0.24-1.fc45.ppc64le.rpm
+          url: https://download1.rpmfusion.org/free/fedora/releases/45/Everything/ppc64le/os/Packages/v/vlc-plugins-freeworld-3.0.24-1.fc45.ppc64le.rpm
+          sha256: 153f629d747dff1e1004ca51e0c7b1663d84f8e039a2cef787e9090ead20c44b
+          size: 128122
+          only-arches:
+              - ppc64le
+        - filename: vlc-plugins-freeworld-3.0.24-1.fc45.x86_64.rpm
+          url: https://download1.rpmfusion.org/free/fedora/releases/45/Everything/x86_64/os/Packages/v/vlc-plugins-freeworld-3.0.24-1.fc45.x86_64.rpm
+          sha256: c5388185c43fb45b8c3046637d4f12fa90a761e9b17ee46a8108fcd0842fb9da
+          size: 124772
+          only-arches:
+              - x86_64
+    cleanup-commands: |
+        mkdir -p /app/bin /app/share
+        ln -sf extra /app/plugins
+        echo -e "#!/bin/sh\nfor f in *.rpm; do bsdtar --strip-components=6 -xf \$f ./usr/lib64/vlc/; done && rm -fr *.rpm" > /app/bin/apply_extra
+        chmod +x /app/bin/apply_extra
